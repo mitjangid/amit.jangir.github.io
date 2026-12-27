@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,7 +9,7 @@
   <meta name="keywords" content="Amit Kumar Jangid, Amit K. Jangir, Amit Jangir, Technical Lead, Principal Systems Architect, Engineering Leader, Software Architect, Enterprise SaaS, Distributed Systems, Microservices, Laravel, Node.js, Python, Go, Rust, Wails, React, Next.js, React Native, PostgreSQL, SQLite, AWS, Fintech, Banking, Healthcare, SurveyCXM, MSME Lending, CodeQuackers, Niramay HMS, Sarur, Zaiqo, PowerTrack, Visito, Fitwell, BytePress, LabTrack, BhavTrack, BillNBin, AquaTrack, Reservo, Nocturne, BizzQ, Rajaram Marmo, MandiERP, BizSprout, Mandi Brokerage, Adhiti, Kalagana" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://amit-jangir.netlify.app/" />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="light dark" />
   <meta property="og:title" content="Amit Kumar Jangid — Technical Lead &amp; Principal Systems Architect" />
   <meta property="og:description" content="Technical Lead and Systems Architect with 12+ years building enterprise SaaS, banking CXM, fintech workflows, and 18 production software systems at CodeQuackers." />
   <meta property="og:type" content="website" />
@@ -27,8 +27,8 @@
     (function () {
       try {
         var t = localStorage.getItem("theme");
-        if (!t) {
-          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        if (t !== "dark" && t !== "light") {
+          t = "light";
         }
         document.documentElement.setAttribute("data-theme", t);
       } catch (e) { /* noop */ }
