@@ -422,6 +422,7 @@
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 84px;
+      overflow-x: clip;
     }
 
     body {
@@ -435,7 +436,20 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       transition: background-color 0.25s ease, color 0.25s ease;
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    .hero-grid > *,
+    .about-grid > *,
+    .exp-item > *,
+    .oss-container > *,
+    .contact-layout > *,
+    .work-grid > *,
+    .skills-matrix > *,
+    .awards-grid > *,
+    .studio-panel {
+      min-width: 0;
     }
 
     ::selection {
@@ -561,18 +575,21 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 12px;
+      min-width: 0;
+      flex: 0 1 auto;
     }
 
     .brand .mark {
       width: 38px;
       height: 38px;
+      flex-shrink: 0;
       border-radius: var(--radius-sm);
       border: 1px solid var(--accent-line);
       background: var(--bg-card);
@@ -588,6 +605,7 @@
     .brand .details {
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     .brand .name {
@@ -596,6 +614,9 @@
       font-weight: 500;
       line-height: 1.15;
       color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand .role-sub {
@@ -603,6 +624,9 @@
       font-size: 10.5px;
       color: var(--muted);
       letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .nav-links {
@@ -615,8 +639,9 @@
       font-size: 13.5px;
       font-weight: 500;
       color: var(--muted);
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: var(--radius-sm);
+      white-space: nowrap;
     }
 
     .nav-links a:hover,
@@ -632,7 +657,8 @@
     .head-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -726,15 +752,16 @@
       display: none;
       flex-direction: column;
       justify-content: center;
-      padding: 40px;
+      padding: 72px 24px 32px;
+      overflow-y: auto;
     }
     #mobileMenu.open { display: flex; }
     #mobileMenu a {
       font-family: var(--font-serif);
-      font-size: 28px;
+      font-size: clamp(22px, 6vw, 28px);
       font-weight: 500;
       color: var(--ink);
-      padding: 16px 0;
+      padding: 14px 0;
       border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
@@ -784,6 +811,7 @@
       width: 24px;
       height: 1px;
       background: var(--accent);
+      flex-shrink: 0;
     }
 
     .hero h1 {
@@ -1452,8 +1480,10 @@
     .ss-products a,
     .ss-products .app-soon {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: baseline;
-      gap: 7px;
+      gap: 4px 7px;
+      max-width: 100%;
       padding: 6px 12px;
       border-radius: var(--radius-sm);
       background: var(--bg);
@@ -1682,10 +1712,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       padding: 13px 16px;
       background: var(--bg-card);
       border: 1px solid var(--line);
       border-radius: var(--radius-sm);
+    }
+
+    .contact-link-item > div {
+      min-width: 0;
     }
 
     .contact-link-item:hover {
@@ -1705,6 +1740,7 @@
       font-weight: 600;
       color: var(--ink);
       margin-top: 2px;
+      overflow-wrap: anywhere;
     }
 
     .contact-form-card {
@@ -1772,7 +1808,8 @@
 
     .footer-links {
       display: flex;
-      gap: 20px;
+      flex-wrap: wrap;
+      gap: 12px 20px;
     }
 
     .footer-links a {
@@ -1812,6 +1849,8 @@
 
     /* Responsive */
     @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      #menuToggle { display: grid; }
       .sec-head,
       .exp-item {
         grid-template-columns: 1fr;
@@ -1838,13 +1877,52 @@
     }
 
     @media (max-width: 768px) {
-      .nav-links { display: none; }
-      #menuToggle { display: grid; }
       .work-grid { grid-template-columns: 1fr; }
       .metrics-strip { grid-template-columns: repeat(2, 1fr); gap: 18px; }
       .leadership-pillars { grid-template-columns: 1fr; }
       .ss-row { grid-template-columns: 1fr; gap: 8px; }
       .ss-lbl { padding-top: 0; }
+    }
+
+    @media (max-width: 640px) {
+      html { scroll-padding-top: 72px; }
+      .head-inner { height: 64px; gap: 10px; }
+      .brand { flex: 1 1 auto; gap: 10px; }
+      .brand .mark { width: 34px; height: 34px; font-size: 15px; }
+      .brand .name { font-size: 16px; }
+      .brand .role-sub { font-size: 9.5px; }
+      .head-actions .btn-primary { display: none; }
+      .hero { padding: 36px 0 48px; }
+      .hero h1 { font-size: clamp(34px, 9.5vw, 44px); }
+      .hero h1 .tagline { font-size: clamp(19px, 5.4vw, 24px); }
+      .hero-eyebrow { font-size: 10.5px; letter-spacing: 0.08em; line-height: 1.45; }
+      .hero-eyebrow::before { width: 16px; }
+      .hero-lead { font-size: 15.5px; }
+      .hero-actions { gap: 10px; margin-bottom: 32px; }
+      .hero-actions .btn { flex: 1 1 auto; }
+      .studio-header .btn { width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .dossier-card,
+      .facts-ledger,
+      .project-card,
+      .studio-panel,
+      .oss-container,
+      .skill-category,
+      .award-card,
+      .contact-form-card { padding: 20px; }
+      .dossier-profile { gap: 14px; }
+      .dossier-avatar { width: 68px; height: 68px; }
+      .fact-row { flex-direction: column; gap: 3px; }
+      .fact-row .v { text-align: left; }
+      .terminal-box { flex-wrap: wrap; gap: 10px; padding: 12px 14px; }
+      .terminal-code { font-size: 12.5px; overflow-x: auto; max-width: 100%; }
+      #toast { left: 16px; right: 16px; bottom: 16px; text-align: center; }
+    }
+
+    @media (max-width: 360px) {
+      .brand .role-sub { display: none; }
     }
   </style>
 </head>
